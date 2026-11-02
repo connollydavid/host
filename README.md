@@ -18,6 +18,27 @@ revision. Later you upgrade by re-running this file against a newer one. The
 template owns the techniques and the upgrade **ledger**; this file owns only the
 steps that apply them.
 
+## From nothing: a new project
+
+To start a fresh project (the migration paths below apply to **existing**
+repositories), run the entrance shim:
+
+```
+curl -fsSL https://raw.githubusercontent.com/connollydavid/host/main/install.sh | bash -s -- <name>
+```
+
+The shim installs the verified toolset, digest-checked against the install
+manifest. It scaffolds `agentic-<name>` at the current template revision and
+hands the new project to your agent harness. Then, in the new repo:
+
+1. Add the template and the four tool submodules, write the `.host-software`
+   recipe, and run `host-lifecycle bootstrap .` to the completeness gate; the
+   printed checklist spells out each step.
+2. Run `host-lifecycle install .` to emit the harness doors.
+3. Cut the first milestone (`host-lifecycle next` gives the number), declare it
+   with `host-lifecycle goal set`, and work it in the harness: `/host-goal`
+   orients, and the NEXT line it prints is the instruction.
+
 ## What you need
 
 - `git`, and network access to the template URL above.
