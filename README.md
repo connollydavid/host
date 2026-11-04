@@ -24,7 +24,9 @@ To start a fresh project (the migration paths below apply to **existing**
 repositories), run the entrance shim:
 
 ```
-curl -fsSL https://raw.githubusercontent.com/connollydavid/host/main/install.sh | bash -s -- <name>
+curl -fsSL https://raw.githubusercontent.com/connollydavid/host/main/install.sh | bash -s -- demo
+
+(replacing `demo` with your project's name; it becomes `agentic-demo`)
 ```
 
 The shim installs the verified toolset, digest-checked against the install

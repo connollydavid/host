@@ -285,6 +285,11 @@ scaffold() {
         || die $EX_REFUSED "host-lifecycle init failed for '$NAME'; nothing further was done."
 
     say "Scaffolded $NAME."
+    say ""
+    say "$NAME is not finished: the entrance README's 'From nothing' section carries the"
+    say "remaining steps (the template and tool submodules, the recipe, bootstrap to the"
+    say "completeness gate, the harness doors, the first milestone). Point the agent at"
+    say "https://github.com/connollydavid/host and continue there."
 }
 
 # ------------------------------------------------------------------- harness
