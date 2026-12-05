@@ -54,7 +54,7 @@ hands the new project to your agent harness. Then, in the new repo:
   releases, or build them). `host-lifecycle` does the mechanical work (classify,
   scaffold, stamp, number, upgrade), token-free. `host-lint` does the audit.
 
-## Two things vary
+## Case and mode
 
 - **Case**: what governance the repo already has (its starting state). Decides
   how you establish governance.
@@ -188,11 +188,12 @@ set this methodology is verified against. Install each:
   anchor; CI builds in it), or download a release. Then install the `host-lint`
   git hooks with `host-lifecycle software --install-hooks .` (copies `pre-commit`,
   `commit-msg`, and the built binary) so new commits are gated from here on.
-- **host-lifecycle skills**: `tools/host-lifecycle` also ships one skill per
-  lifecycle phase (`classify`, `adopt`, `embed`, `remap`, `verify`, `publish`,
-  `upgrade`, `release`), wired by the same `link-skills.sh`. Drive each phase
-  through its skill and command; the lifecycle is **unconditional** (no opt-out),
-  though a phase may be conditional on a Where room (`embed`, `release`).
+- **host-lifecycle skills**: `tools/host-lifecycle` ships the lifecycle skills
+  (`classify`, `adopt`, `embed`, `remap`, `verify`, `publish`, `ci`, `upgrade`),
+  wired by the same `link-skills.sh`. Drive a phase through its skill where one
+  ships, and through the tool's verb otherwise; the lifecycle is
+  **unconditional** (no opt-out), though a phase may be conditional on a Where
+  room (`embed`, `release`).
 - **allium** (requirements lane, behavioural specs / property-based): its skills
   (`elicit`/`distill`/`tend`/`weed`/`propagate`) come from the `tools/allium`
   submodule via `link-skills.sh`; author and maintain `.allium` through them, not
